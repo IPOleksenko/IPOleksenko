@@ -2,61 +2,45 @@ name: Update Languages in README
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   update-readme:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Get list of languages by usage
-        run: |
-          REPOS=$(curl -s "https://api.github.com/users/IPOleksenko/repos?per_page=100" | jq -r '.[].name')
+      - name: Update language SVGs and README via GraphQL & Linguist
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INCLUDE_FORKS: "false"
+          README_PATH: "README.md"
+          ASSETS_DIR: "assets"
+        run: python3 .github/scripts/update_languages.py
 
-          declare -A LANG_COUNT
-
-          for REPO in $REPOS; do
-            LANG_DATA=$(curl -s "https://api.github.com/repos/IPOleksenko/$REPO/languages")
-            
-            for LANG in $(echo "$LANG_DATA" | jq -r 'keys[]'); do
-              BYTES=$(echo "$LANG_DATA" | jq -r ".\"$LANG\"")
-              LANG_COUNT[$LANG]=$(( ${LANG_COUNT[$LANG]:-0} + BYTES ))
-            done
-          done
-
-          SORTED_LANGS=$(for LANG in "${!LANG_COUNT[@]}"; do
-            echo "${LANG_COUNT[$LANG]} $LANG"
-          done | sort -rn | awk '{print $2}')
-
-          LANGS_HTML=""
-          for LANG in $SORTED_LANGS; do
-            LOGO=$(echo "$LANG" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -d '#+')
-            BADGE_URL="https://img.shields.io/badge/${LANG// /_}-blue?style=for-the-badge&logo=$LOGO&logoColor=white"
-            LANGS_HTML+="<img src=\"$BADGE_URL\" alt=\"$LANG\" /> "
-          done
-
-          if [[ -n "$LANGS_HTML" ]]; then
-            CONTENT="## 🛠 Languages ​​used in projects\n<p align=\"center\">\n$LANGS_HTML\n</p>"
-          else
-            CONTENT="## 🛠 Languages ​​used in projects\n<p align=\"center\">No languages found</p>"
-          fi
-
-          sed -i '/<!-- LANGUAGES-START -->/,/<!-- LANGUAGES-END -->/c\<!-- LANGUAGES-START -->\n'"$CONTENT"'\n<!-- LANGUAGES-END -->' README.md
-
-      - name: Commit changes
+      - name: Commit and push updated README & assets
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "GitHub Actions"
-          git add README.md
-          git commit -m "Updated languages list by usage" || exit 0
-      
-      - name: Pull remote changes
-        run: git pull --rebase --autostash || echo "No remote changes to rebase."
-      
-      - name: Push changes
-        run: git push
+          git add -A README.md assets/
+          if git diff --cached --quiet; then
+            echo "README.md and language SVGs are already up to date."
+            exit 0
+          fi
+          git commit -m "Updated languages list by usage"
+          git pull --rebase --autostash
+          git push

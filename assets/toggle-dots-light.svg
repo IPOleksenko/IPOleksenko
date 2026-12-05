@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="26" viewBox="0 0 800 26" fill="none">
+  <defs>
+    <linearGradient id="wing-left-light" x1="22" y1="0" x2="366" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d0d7de" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="wing-right-light" x1="434" y1="0" x2="778" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#d0d7de" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="798" height="24" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+  <line x1="22" y1="13" x2="368" y2="13" stroke="url(#wing-left-light)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="432" y1="13" x2="778" y2="13" stroke="url(#wing-right-light)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="388" cy="13" r="2.6" fill="#0d9488"/>
+  <circle cx="400" cy="13" r="2.6" fill="#0284c7"/>
+  <circle cx="412" cy="13" r="2.6" fill="#0d9488"/>
+</svg>

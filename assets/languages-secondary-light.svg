@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="190" viewBox="0 0 820 190" fill="none">
+<defs>
+  <linearGradient id="sec-accent-light" x1="0" y1="0" x2="820" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#0d9488"/>
+    <stop offset="100%" stop-color="#0284c7"/>
+  </linearGradient>
+  <clipPath id="sec-clip-light"><rect x="1" y="1" width="818" height="188" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#sec-clip-light)">
+  <rect x="1" y="1" width="818" height="188" rx="14" fill="#ffffff"/>
+</g>
+<rect x="1" y="1" width="818" height="188" rx="14" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="26" y="36" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">MARKUP &amp; STYLING</text>
+<text x="794" y="36" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">5 total</text>
+<defs><clipPath id="sec-bar-light-0"><rect x="26" y="46" width="768" height="8" rx="4"/></clipPath></defs>
+<rect x="26" y="46" width="768" height="8" rx="4" fill="#eaeef2"/>
+<g clip-path="url(#sec-bar-light-0)">
+<rect x="26.00" y="46" width="399.90" height="8" fill="#b5801f"/>
+<rect x="425.40" y="46" width="193.60" height="8" fill="#a99f88"/>
+<rect x="618.51" y="46" width="134.76" height="8" fill="#e34c26"/>
+<rect x="752.77" y="46" width="27.00" height="8" fill="#ff5a03"/>
+<rect x="779.27" y="46" width="15.23" height="8" fill="#663399"/>
+</g>
+<rect x="26" y="64" width="248" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<g transform="translate(38, 76) scale(0.5833)"><path d="M.79 7.12h22.42c.436 0 .79.355.79.792v8.176c0 .436-.354.79-.79.79H.79a.79.79 0 0 1-.79-.79V7.912a.79.79 0 0 1 .79-.791V7.12Zm2.507 7.605v-3.122l1.89 1.89L7.12 11.56v3.122h1.055v-5.67l-2.99 2.99L2.24 9.056v5.67h1.055v-.001Zm8.44-1.845-1.474-1.473-.746.746 2.747 2.747 2.745-2.747-.746-.746-1.473 1.473v-4h-1.054v4Zm10.041.987-2.175-2.175 2.22-2.22-.746-.746-2.22 2.22-2.22-2.22-.747.746 2.22 2.22-2.176 2.177.746.746 2.177-2.177 2.176 2.175.745-.746Z" fill="#b5801f"/></g>
+<text x="59" y="87" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">MDX</text>
+<text x="264" y="87" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">52.0%</text>
+<rect x="36" y="102" width="228" height="2" rx="1" fill="#eaeef2"/>
+<rect x="36" y="102" width="118.6" height="2" rx="1" fill="#b5801f"/>
+<rect x="286" y="64" width="248" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<circle cx="303" cy="83" r="4.5" fill="#a99f88"/>
+<text x="314" y="87" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Roff</text>
+<text x="524" y="87" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">25.1%</text>
+<rect x="296" y="102" width="228" height="2" rx="1" fill="#eaeef2"/>
+<rect x="296" y="102" width="57.3" height="2" rx="1" fill="#a99f88"/>
+<rect x="546" y="64" width="248" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<g transform="translate(558, 76) scale(0.5833)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#e34c26"/></g>
+<text x="579" y="87" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">HTML</text>
+<text x="784" y="87" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">17.5%</text>
+<rect x="556" y="102" width="228" height="2" rx="1" fill="#eaeef2"/>
+<rect x="556" y="102" width="39.9" height="2" rx="1" fill="#e34c26"/>
+<rect x="26" y="118" width="248" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<g transform="translate(38, 130) scale(0.5833)"><path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z" fill="#ff5a03"/></g>
+<text x="59" y="141" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Astro</text>
+<text x="264" y="141" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">3.5%</text>
+<rect x="36" y="156" width="228" height="2" rx="1" fill="#eaeef2"/>
+<rect x="36" y="156" width="7.9" height="2" rx="1" fill="#ff5a03"/>
+<rect x="286" y="118" width="248" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<g transform="translate(298, 130) scale(0.5833)"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63" fill="#663399"/></g>
+<text x="319" y="141" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CSS</text>
+<text x="524" y="141" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">1.9%</text>
+<rect x="296" y="156" width="228" height="2" rx="1" fill="#eaeef2"/>
+<rect x="296" y="156" width="4.4" height="2" rx="1" fill="#663399"/>
+</svg>
