@@ -29,7 +29,7 @@ END_MARKER = "<!-- LANGUAGES-END -->"
 PRIMARY_GRID_LIMIT = 12
 
 CATEGORY_SPECS = [
-    ("programming", "Programming Languages", "#00c4b4"),
+    ("programming", "Languages & Tooling", "#00c4b4"),
     ("markup", "Markup & Styling", "#f59e0b"),
     ("data", "Data & Config", "#38bdf8"),
     ("prose", "Documentation & Prose", "#a78bfa"),
@@ -359,6 +359,21 @@ def fmt_percent(part: int, total: int) -> str:
     return "<0.1%" if pct < 0.05 else f"{pct:.1f}%"
 
 
+TILE_W = 402
+TILE_1_W = 804
+TILE_H = 54
+TILE_1_H = 70
+HEADER_W = 804
+
+
+def make_lang_key(lang: str) -> str:
+    """Build a deterministic URL-safe slug for any Linguist language name."""
+    norm = lang.lower().replace("+", "plus").replace("#", "sharp").replace(".", "dot")
+    clean = re.sub(r"[^a-z0-9]+", "-", norm).strip("-") or "lang"
+    short_hash = hashlib.sha1(lang.encode("utf-8")).hexdigest()[:4]
+    return f"{clean[:28]}-{short_hash}"
+
+
 def _render_stacked_bar(
     items: list[tuple[str, int, str]],
     total_bytes: int,
@@ -368,10 +383,12 @@ def _render_stacked_bar(
     height: int,
     clip_id: str,
     track_color: str,
+    bar_class: str = "",
 ) -> list[str]:
+    cls = f' class="{bar_class}"' if bar_class else ""
     out = [
-        f'<defs><clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{height // 2}"/></clipPath></defs>',
-        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{height // 2}" fill="{track_color}"/>',
+        f'<defs><clipPath id="{clip_id}"><rect{cls} x="{x}" y="{y}" width="{width}" height="{height}" rx="{height // 2}"/></clipPath></defs>',
+        f'<rect{cls} x="{x}" y="{y}" width="{width}" height="{height}" rx="{height // 2}" fill="{track_color}"/>',
         f'<g clip-path="url(#{clip_id})">',
     ]
     cur_x = float(x)
@@ -381,86 +398,42 @@ def _render_stacked_bar(
         else:
             seg_w = (num_bytes / total_bytes) * width if total_bytes > 0 else 0.0
         if seg_w > 0:
-            out.append(f'<rect x="{cur_x:.2f}" y="{y}" width="{seg_w + 0.5:.2f}" height="{height}" fill="{color}"/>')
+            out.append(f'<rect{cls} x="{cur_x:.2f}" y="{y}" width="{seg_w + 0.5:.2f}" height="{height}" fill="{color}"/>')
         cur_x += seg_w
     out.append("</g>")
     return out
 
 
-def _render_grid_cells(
-    svg: list[str],
-    items: list[tuple[str, int, str, str | None]],
-    cat_total: int,
-    fallback_hex: str,
-    icon_paths: dict[str, str],
+def generate_section_header_svg(
     theme_name: str,
-    pad_x: int,
-    start_y: int,
-    inner_w: int,
-) -> int:
-    t = THEMES[theme_name]
-    cols = 3
-    col_gap = 12
-    cell_w = (inner_w - col_gap * (cols - 1)) // cols
-    cell_h = 44
-    row_gap = 10
-
-    for idx, (lang, num_bytes, color_hex, slug) in enumerate(items):
-        row = idx // cols
-        col = idx % cols
-        cx = pad_x + col * (cell_w + col_gap)
-        cy = start_y + row * (cell_h + row_gap)
-        lang_col = adapt_color_for_theme(color_hex or fallback_hex, theme_name)
-        pct_str = fmt_percent(num_bytes, cat_total)
-        share_w = max(4.0, (num_bytes / cat_total) * (cell_w - 20)) if cat_total > 0 else 4.0
-
-        svg.append(f'<rect x="{cx}" y="{cy}" width="{cell_w}" height="{cell_h}" rx="8" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1"/>')
-
-        icon_d = icon_paths.get(slug) if slug else None
-        text_x = cx + 28
-        if icon_d:
-            svg.append(f'<g transform="translate({cx + 12}, {cy + 12}) scale(0.5833)"><path d="{icon_d}" fill="{lang_col}"/></g>')
-            text_x = cx + 33
-        else:
-            svg.append(f'<circle cx="{cx + 17}" cy="{cy + 19}" r="4.5" fill="{lang_col}"/>')
-
-        display_name = lang if len(lang) <= 15 else lang[:14] + "…"
-        svg.append(
-            f'<text x="{text_x}" y="{cy + 23}" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="13" font-weight="600">{html.escape(display_name)}</text>'
-        )
-        svg.append(
-            f'<text x="{cx + cell_w - 10}" y="{cy + 23}" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11.5">{html.escape(pct_str)}</text>'
-        )
-        svg.append(f'<rect x="{cx + 10}" y="{cy + cell_h - 6}" width="{cell_w - 20}" height="2" rx="1" fill="{t["track"]}"/>')
-        svg.append(f'<rect x="{cx + 10}" y="{cy + cell_h - 6}" width="{share_w:.1f}" height="2" rx="1" fill="{lang_col}"/>')
-
-    rows = (len(items) + cols - 1) // cols
-    return start_y + rows * cell_h + max(0, rows - 1) * row_gap
-
-
-def generate_card_svg(
-    theme_name: str,
-    sections: list[tuple[str, str, str, list[tuple[str, int, str, str | None]], int, list[tuple[str, int, str, str | None]], str]],
-    icon_paths: dict[str, str],
     id_prefix: str,
+    sec_label: str,
+    right_label: str,
+    bar_items: list[tuple[str, int, str]],
+    cat_total: int,
     header_title: str | None = None,
     right_badge: str | None = None,
-    top_accent_bar: bool = True,
+    top_accent_bar: bool = False,
 ) -> str:
-    """Render a reusable Bento card SVG containing one or more language sections."""
+    """Render a 780px-wide section header + optional stacked bar with mobile CSS legibility boost."""
     t = THEMES[theme_name]
-    w = 820
-    pad_x = 26
+    w = HEADER_W
+    pad_x = 24
     inner_w = w - pad_x * 2
-    cols = 3
-    cell_h = 44
-    row_gap = 10
+    has_bar = bool(bar_items and cat_total > 0)
 
-    y = 74 if header_title else 24
-    for _, _, _, shown_items, _, _, has_bar in sections:
-        rows = (len(shown_items) + cols - 1) // cols
-        y += 22 + (18 if has_bar == "yes" else 4) + rows * cell_h + max(0, rows - 1) * row_gap + 22
-    total_h = max(110, y + 6)
+    if header_title:
+        total_h = 128
+        sub_y = 84
+        bar_y = 98
+    elif has_bar:
+        total_h = 68
+        sub_y = 26
+        bar_y = 40
+    else:
+        total_h = 46
+        sub_y = 27
+        bar_y = 0
 
     svg: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{total_h}" viewBox="0 0 {w} {total_h}" fill="none">',
@@ -469,81 +442,200 @@ def generate_card_svg(
         f'    <stop offset="0%" stop-color="{t["accent"]}"/>',
         f'    <stop offset="100%" stop-color="{t["accent2"]}"/>',
         "  </linearGradient>",
-        f'  <clipPath id="{id_prefix}-clip-{theme_name}"><rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="14"/></clipPath>',
+        f'  <linearGradient id="{id_prefix}-beam-{theme_name}" x1="0" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">',
+        '    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>',
+        '    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>',
+        '    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>',
+        "  </linearGradient>",
+        f'  <clipPath id="{id_prefix}-clip-{theme_name}"><rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="12"/></clipPath>',
         "</defs>",
+        "<style>",
+        "  .hdr-title { font-size: 18px; }",
+        "  .hdr-pill { font-size: 12px; }",
+        "  .sub-lbl { font-size: 11.5px; }",
+        "  .sub-cnt { font-size: 11.5px; }",
+        "  @media (max-width: 480px) {",
+        "    .hdr-title { font-size: 27px; }",
+        "    .hdr-pill { font-size: 19px; }",
+        "    .sub-lbl { font-size: 21px; letter-spacing: 0.3px; }",
+        "    .sub-cnt { font-size: 20px; }",
+        "    .hdr-bar { height: 15px; }",
+        "  }",
+        "</style>",
         f'<g clip-path="url(#{id_prefix}-clip-{theme_name})">',
-        f'  <rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="14" fill="{t["bg"]}"/>',
+        f'  <rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="12" fill="{t["bg"]}"/>',
     ]
     if top_accent_bar:
         svg.append(f'  <rect x="0" y="0" width="{w}" height="3" fill="url(#{id_prefix}-accent-{theme_name})"/>')
+        svg.append(
+            f'  <rect x="-150" y="0" width="150" height="3" fill="url(#{id_prefix}-beam-{theme_name})">'
+            f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{w + 150} 0" dur="6.2s" repeatCount="indefinite"/>'
+            "</rect>"
+        )
     svg.extend([
         "</g>",
-        f'<rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="14" stroke="{t["border"]}" stroke-width="1.2"/>',
+        f'<rect x="1" y="1" width="{w - 2}" height="{total_h - 2}" rx="12" stroke="{t["border"]}" stroke-width="1.2"/>',
     ])
 
     if header_title:
         svg.append(
-            f'<text x="{pad_x}" y="38" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="17" font-weight="700">{html.escape(header_title)}</text>'
+            f'<circle cx="{pad_x + 5}" cy="34" r="3.5" fill="{t["accent"]}">'
+            '<animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>'
+            "</circle>"
+        )
+        svg.append(
+            f'<text class="hdr-title" x="{pad_x + 17}" y="40" fill="{t["text"]}" font-family="{FONT_SANS}" font-weight="700">{html.escape(header_title)}</text>'
         )
         if right_badge:
+            pill_w = 274
+            pill_x = w - pad_x - pill_w
             svg.append(
-                f'<rect x="{w - pad_x - 210}" y="19" width="210" height="26" rx="13" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
+                f'<rect x="{pill_x}" y="17" width="{pill_w}" height="32" rx="16" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
             )
             svg.append(
-                f'<text x="{w - pad_x - 105}" y="36" text-anchor="middle" fill="{t["pill_text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">{html.escape(right_badge)}</text>'
+                f'<text class="hdr-pill" x="{pill_x + pill_w // 2}" y="38" text-anchor="middle" fill="{t["pill_text"]}" font-family="{FONT_MONO}" font-weight="600">{html.escape(right_badge)}</text>'
             )
-        svg.append(f'<line x1="{pad_x}" y1="56" x2="{w - pad_x}" y2="56" stroke="{t["border"]}" stroke-width="1"/>')
+        svg.append(f'<line x1="{pad_x}" y1="58" x2="{w - pad_x}" y2="58" stroke="{t["border"]}" stroke-width="1"/>')
 
-    cur_y = 76 if header_title else 24
-    for sec_idx, (_, sec_label, fallback_hex, shown_items, cat_total, all_items, has_bar) in enumerate(sections):
-        right_label = f"Top {len(shown_items)} of {len(all_items)}" if len(shown_items) < len(all_items) and id_prefix == "prog" else (
-            f"+{len(shown_items)} languages" if id_prefix == "more" else f"{len(all_items)} total"
-        )
+    svg.append(
+        f'<text class="sub-lbl" x="{pad_x}" y="{sub_y}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-weight="700" letter-spacing="0.8">{html.escape(sec_label.upper())}</text>'
+    )
+    svg.append(
+        f'<text class="sub-cnt" x="{w - pad_x}" y="{sub_y}" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-weight="600">{html.escape(right_label)}</text>'
+    )
+
+    if has_bar:
+        svg.extend(_render_stacked_bar(bar_items, cat_total, pad_x, bar_y, inner_w, 9, f"{id_prefix}-bar-{theme_name}", t["track"], "hdr-bar"))
         svg.append(
-            f'<text x="{pad_x}" y="{cur_y + 12}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="0.8">{html.escape(sec_label.upper())}</text>'
+            f'<g clip-path="url(#{id_prefix}-bar-{theme_name})">'
+            f'<rect x="{pad_x - 150}" y="{bar_y}" width="150" height="16" fill="url(#{id_prefix}-beam-{theme_name})">'
+            f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{inner_w + 160} 0" dur="5.2s" repeatCount="indefinite"/>'
+            "</rect></g>"
         )
-        svg.append(
-            f'<text x="{w - pad_x}" y="{cur_y + 12}" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">{html.escape(right_label)}</text>'
-        )
-        cur_y += 22
-
-        if has_bar == "yes":
-            bar_items = [(name, b, adapt_color_for_theme(col or fallback_hex, theme_name)) for name, b, col, _ in all_items]
-            svg.extend(_render_stacked_bar(bar_items, cat_total, pad_x, cur_y, inner_w, 8, f"{id_prefix}-bar-{theme_name}-{sec_idx}", t["track"]))
-            cur_y += 18
-        else:
-            cur_y += 4
-
-        cur_y = _render_grid_cells(svg, shown_items, cat_total, fallback_hex, icon_paths, theme_name, pad_x, cur_y, inner_w)
-        cur_y += 22
 
     svg.append("</svg>")
     return "\n".join(svg)
 
 
-def generate_toggle_dots_svg(theme_name: str) -> str:
-    """Render a full-width neutral ellipsis (...) divider bar for <summary>."""
+def generate_language_tile_svg(
+    theme_name: str,
+    lang: str,
+    num_bytes: int,
+    cat_total: int,
+    color_hex: str,
+    icon_d: str | None,
+    tile_w: int = TILE_W,
+) -> str:
+    """Render a standalone responsive Bento tile parameterized by slot width (402 paired or 831 full-row)."""
     t = THEMES[theme_name]
-    w, h = 800, 26
-    cx = w // 2
+    is_full = tile_w >= TILE_1_W
+    tile_h = TILE_1_H if is_full else TILE_H
+    cw = tile_w - 6
+    ch = tile_h - 8
+    lang_col = adapt_color_for_theme(color_hex, theme_name)
+    pct_str = fmt_percent(num_bytes, cat_total)
+    share_w = max(5.0, (num_bytes / cat_total) * (cw - 26)) if cat_total > 0 else 5.0
+    max_chars = 42 if is_full else 26
+    display_name = lang if len(lang) <= max_chars else lang[: max_chars - 1] + "…"
+
+    icon_markup = (
+        f'<g transform="translate(15, 14) scale(0.6667)"><path d="{icon_d}" fill="{lang_col}"/></g>'
+        if icon_d
+        else f'<circle cx="21" cy="22" r="5" fill="{lang_col}"/>'
+    )
+    text_x = 38 if icon_d else 33
+
+    if is_full:
+        icon_markup = (
+            f'<g class="t-icon" transform="translate(15, 16) scale(0.6667)"><path d="{icon_d}" fill="{lang_col}"/></g>'
+            if icon_d
+            else f'<circle class="t-dot" cx="22" cy="26" r="5.5" fill="{lang_col}"/>'
+        )
+        text_x = 46 if icon_d else 36
+        style_block = "\n".join([
+            "  <style>",
+            "    .t-name { font-size: 14.5px; }",
+            "    .t-pct { font-size: 12px; }",
+            "    @media (max-width: 480px) {",
+            "      .t-name { font-size: 27px; }",
+            "      .t-pct { font-size: 23px; }",
+            "      .t-dot { r: 9px; }",
+            "      .t-icon { transform: translate(15px, 12px) scale(1.15); }",
+            "    }",
+            "  </style>",
+        ])
+    else:
+        style_block = "\n".join([
+            "  <style>",
+            "    .t-name { font-size: 14px; }",
+            "    .t-pct { font-size: 12px; }",
+            "    @media (max-width: 360px) {",
+            "      .t-name { font-size: 17px; }",
+            "      .t-pct { font-size: 14.5px; }",
+            "    }",
+            "  </style>",
+        ])
+
+    y_text = 32 if is_full else 27
+    y_track = ch - 7
+
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{tile_w}" height="{tile_h}" viewBox="0 0 {tile_w} {tile_h}" fill="none">',
+        style_block,
+        f'  <rect x="3" y="1" width="{cw}" height="{ch}" rx="9" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        f'  {icon_markup}',
+        f'  <text class="t-name" x="{text_x}" y="{y_text}" fill="{t["text"]}" font-family="{FONT_SANS}" font-weight="600">{html.escape(display_name)}</text>',
+        f'  <text class="t-pct" x="{3 + cw - 12}" y="{y_text}" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-weight="600">{html.escape(pct_str)}</text>',
+        f'  <rect x="14" y="{y_track}" width="{cw - 26}" height="2.5" rx="1.25" fill="{t["track"]}"/>',
+        f'  <rect x="14" y="{y_track}" width="{share_w:.1f}" height="2.5" rx="1.25" fill="{lang_col}"/>',
+        "</svg>",
+    ])
+
+
+def generate_toggle_dots_svg(theme_name: str) -> str:
+    """Render a symmetric full-width animated ellipsis bar for <summary> balanced around the left ▶ marker."""
+    t = THEMES[theme_name]
+    w, h = 800, 46
     cy = h // 2
+    # On desktop (~94% width) ▶ shifts <img> ~15px right -> rect ends 19px early (w=781) for equal left/right margins.
+    # On mobile (<=480px, ~0.344x scale) ▶ still takes ~15px (~44 SVG units) -> rect narrows to 754px and dots shift -13.5px.
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">
   <defs>
-    <linearGradient id="wing-left-{theme_name}" x1="22" y1="0" x2="{cx - 34}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t['border']}" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0.85"/>
+    <linearGradient id="wing-left-{theme_name}" x1="26" y1="0" x2="352" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['border']}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0.92"/>
     </linearGradient>
-    <linearGradient id="wing-right-{theme_name}" x1="{cx + 34}" y1="0" x2="{w - 22}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t['accent2']}" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="{t['border']}" stop-opacity="0.18"/>
+    <linearGradient id="wing-right-{theme_name}" x1="431" y1="0" x2="757" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['accent2']}" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="{t['border']}" stop-opacity="0.22"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="9" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1"/>
-  <line x1="22" y1="{cy}" x2="{cx - 32}" y2="{cy}" stroke="url(#wing-left-{theme_name})" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="{cx + 32}" y1="{cy}" x2="{w - 22}" y2="{cy}" stroke="url(#wing-right-{theme_name})" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="{cx - 12}" cy="{cy}" r="2.6" fill="{t['accent']}"/>
-  <circle cx="{cx}" cy="{cy}" r="2.6" fill="{t['accent2']}"/>
-  <circle cx="{cx + 12}" cy="{cy}" r="2.6" fill="{t['accent']}"/>
+  <style>
+    .pill {{ width: 781px; }}
+    .wing {{ stroke-width: 1.8px; }}
+    .dot {{ r: 3.3px; }}
+    .mob-shift {{ transform: translateX(0px); }}
+    @media (max-width: 480px) {{
+      .pill {{ width: 754px; }}
+      .wing {{ stroke-width: 3.6px; }}
+      .dot {{ r: 6.2px; }}
+      .mob-shift {{ transform: translateX(-13.5px); }}
+    }}
+  </style>
+  <rect class="pill" x="1" y="1" width="781" height="{h - 2}" rx="10" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.3"/>
+  <g class="mob-shift">
+    <line class="wing" x1="26" y1="{cy}" x2="352" y2="{cy}" stroke="url(#wing-left-{theme_name})" stroke-linecap="round"/>
+    <line class="wing" x1="431" y1="{cy}" x2="757" y2="{cy}" stroke="url(#wing-right-{theme_name})" stroke-linecap="round"/>
+    <circle class="dot" cx="373.5" cy="{cy}" r="3.3" fill="{t['accent']}">
+      <animate attributeName="opacity" values="0.45;1;0.45" begin="0s" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle class="dot" cx="391.5" cy="{cy}" r="3.3" fill="{t['accent2']}">
+      <animate attributeName="opacity" values="0.45;1;0.45" begin="0.35s" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle class="dot" cx="409.5" cy="{cy}" r="3.3" fill="{t['accent']}">
+      <animate attributeName="opacity" values="0.45;1;0.45" begin="0.7s" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 </svg>
 """
 
@@ -575,59 +667,107 @@ def build_sections_data(
     return result
 
 
+def _chunk_row_slots(items: list[tuple[str, int, str, str | None]]) -> list[tuple[int, int, str]]:
+    """Compute (row_cols, tile_w, asset_suffix) per item: 2-col (402px) desktop, 100% mobile width on all phones."""
+    n = len(items)
+    slots: list[tuple[int, int, str]] = []
+    idx = 0
+    while idx < n:
+        rem = n - idx
+        if rem >= 2:
+            slots.append((2, TILE_W, ""))
+            slots.append((2, TILE_W, ""))
+            idx += 2
+        else:
+            slots.append((1, TILE_1_W, "-1col"))
+            idx += 1
+    return slots
+
+
+def _picture_inline(base_raw: str, name_stem: str, alt: str, svg_version: str, width_attr: str = "") -> str:
+    w_str = f' width="{width_attr}"' if width_attr else ""
+    return "".join([
+        "<picture>",
+        f'<source media="(prefers-color-scheme: dark)" srcset="{base_raw}/{name_stem}-dark.svg?v={svg_version}" />',
+        f'<source media="(prefers-color-scheme: light)" srcset="{base_raw}/{name_stem}-light.svg?v={svg_version}" />',
+        f'<img src="{base_raw}/{name_stem}-dark.svg?v={svg_version}" alt="{html.escape(alt)}"{w_str} />',
+        "</picture>",
+    ])
+
+
+def _picture_block(
+    base_raw: str,
+    name_stem: str,
+    alt: str,
+    svg_version: str,
+    indent: str = "  ",
+    width_attr: str = "",
+) -> list[str]:
+    w_str = f' width="{width_attr}"' if width_attr else ""
+    return [
+        f"{indent}<picture>",
+        f'{indent}  <source media="(prefers-color-scheme: dark)" srcset="{base_raw}/{name_stem}-dark.svg?v={svg_version}" />',
+        f'{indent}  <source media="(prefers-color-scheme: light)" srcset="{base_raw}/{name_stem}-light.svg?v={svg_version}" />',
+        f'{indent}  <img src="{base_raw}/{name_stem}-dark.svg?v={svg_version}" alt="{html.escape(alt)}"{w_str} />',
+        f"{indent}</picture>",
+    ]
+
+
+def _render_tile_grid_html(
+    base_raw: str,
+    items: list[tuple[str, int, str, str | None]],
+    svg_version: str,
+    indent: str = "  ",
+    tag: str = "p",
+) -> list[str]:
+    slots = _chunk_row_slots(items)
+    pics: list[str] = []
+    for (lang, _, _, _), (_, _, suffix) in zip(items, slots):
+        pics.append(_picture_inline(base_raw, f"lang-{make_lang_key(lang)}{suffix}", lang, svg_version))
+    return [f'{indent}<{tag} align="center">{"".join(pics)}</{tag}>']
+
+
 def render_readme_section(
     repo_owner: str,
     repo_name: str,
     svg_version: str,
-    has_more_prog: bool,
-    has_secondary: bool,
+    sections_data: list[tuple[str, str, str, list[tuple[str, int, str, str | None]]]],
 ) -> str:
-    """Assemble Top Programming -> collapsible More Programming -> Markup & Other sections."""
+    """Assemble full-width fluid Bento language sections where every row spans 100% area width."""
     base_raw = f"https://raw.githubusercontent.com/{repo_owner}/{repo_name}/main/assets"
+    prog_sec = next((s for s in sections_data if s[0] == "programming"), None)
+    other_secs = [s for s in sections_data if s[0] != "programming"]
+    lines: list[str] = []
 
-    lines = [
-        '<p align="center">',
-        "  <picture>",
-        f'    <source media="(prefers-color-scheme: dark)" srcset="{base_raw}/languages-prog-dark.svg?v={svg_version}" />',
-        f'    <source media="(prefers-color-scheme: light)" srcset="{base_raw}/languages-prog-light.svg?v={svg_version}" />',
-        f'    <img src="{base_raw}/languages-prog-dark.svg?v={svg_version}" alt="Programming Languages" />',
-        "  </picture>",
-        "</p>",
-    ]
+    if prog_sec:
+        items = prog_sec[3]
+        top_items = items[:PRIMARY_GRID_LIMIT]
+        rest_items = items[PRIMARY_GRID_LIMIT:]
 
-    if has_more_prog:
-        lines.extend([
-            '<div align="center">',
-            "<details>",
-            "  <summary>",
-            "    <picture>",
-            f'      <source media="(prefers-color-scheme: dark)" srcset="{base_raw}/toggle-dots-dark.svg?v={svg_version}" />',
-            f'      <source media="(prefers-color-scheme: light)" srcset="{base_raw}/toggle-dots-light.svg?v={svg_version}" />',
-            f'      <img src="{base_raw}/toggle-dots-dark.svg?v={svg_version}" alt="Expand remaining programming languages" width="800" />',
-            "    </picture>",
-            "  </summary>",
-            "",
-            '  <p align="center">',
-            "    <picture>",
-            f'      <source media="(prefers-color-scheme: dark)" srcset="{base_raw}/languages-more-dark.svg?v={svg_version}" />',
-            f'      <source media="(prefers-color-scheme: light)" srcset="{base_raw}/languages-more-light.svg?v={svg_version}" />',
-            f'      <img src="{base_raw}/languages-more-dark.svg?v={svg_version}" alt="Additional Programming Languages" />',
-            "    </picture>",
-            "  </p>",
-            "</details>",
-            "</div>",
-        ])
+        lines.append('<p align="center">')
+        lines.extend(_picture_block(base_raw, "prog-header", "Technologies & Languages", svg_version))
+        lines.append("</p>")
+        grid_tag = "div" if rest_items else "p"
+        lines.extend(_render_tile_grid_html(base_raw, top_items, svg_version, indent="", tag=grid_tag))
 
-    if has_secondary:
-        lines.extend([
-            '<p align="center">',
-            "  <picture>",
-            f'    <source media="(prefers-color-scheme: dark)" srcset="{base_raw}/languages-secondary-dark.svg?v={svg_version}" />',
-            f'    <source media="(prefers-color-scheme: light)" srcset="{base_raw}/languages-secondary-light.svg?v={svg_version}" />',
-            f'    <img src="{base_raw}/languages-secondary-dark.svg?v={svg_version}" alt="Markup, Styling and Data Languages" />',
-            "  </picture>",
-            "</p>",
-        ])
+        if rest_items:
+            summary_pic = _picture_inline(
+                base_raw, "toggle-dots", "Expand remaining languages and tooling", svg_version, width_attr="94%",
+            )
+            lines.extend([
+                '<div align="center">',
+                "<details>",
+                f"  <summary>{summary_pic}</summary>",
+                *_render_tile_grid_html(base_raw, rest_items, svg_version, indent="  "),
+                "</details>",
+                "</div>",
+            ])
+
+    for cat_key, cat_title, _, items in other_secs:
+        lines.append('<p align="center">')
+        lines.extend(_picture_block(base_raw, f"sec-{cat_key}-header", cat_title, svg_version))
+        lines.append("</p>")
+        lines.extend(_render_tile_grid_html(base_raw, items, svg_version, indent=""))
 
     return "\n".join(lines)
 
@@ -647,66 +787,67 @@ def write_all_language_svgs(
     icon_paths: dict[str, str],
     repo_count: int,
     total_langs: int,
-) -> tuple[str, bool, bool]:
+) -> str:
     assets_dir.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()
+    files: dict[str, str] = {}
 
     prog_sec = next((s for s in sections_data if s[0] == "programming"), None)
     other_secs = [s for s in sections_data if s[0] != "programming"]
-    has_more_prog = bool(prog_sec and len(prog_sec[3]) > PRIMARY_GRID_LIMIT)
-    has_secondary = bool(other_secs)
 
     for theme in ("dark", "light"):
-        files: dict[str, str] = {}
         if prog_sec:
             _, title, hex_fb, items = prog_sec
             total_b = sum(b for _, b, _, _ in items)
             top_items = items[:PRIMARY_GRID_LIMIT]
             rest_items = items[PRIMARY_GRID_LIMIT:]
+            bar_items = [(n, b, adapt_color_for_theme(col or hex_fb, theme)) for n, b, col, _ in items]
 
-            files[f"languages-prog-{theme}.svg"] = generate_card_svg(
+            files[f"prog-header-{theme}.svg"] = generate_section_header_svg(
                 theme,
-                [("programming", title, hex_fb, top_items, total_b, items, "yes")],
-                icon_paths,
                 "prog",
+                title,
+                f"Top {len(top_items)} of {len(items)}" if rest_items else f"{len(items)} total",
+                bar_items,
+                total_b,
                 header_title="Technologies & Languages",
-                right_badge=f"{repo_count} repos  •  {total_langs} langs",
+                right_badge=f"{repo_count} repos  •  {total_langs} techs",
                 top_accent_bar=True,
             )
-            if rest_items:
-                files[f"languages-more-{theme}.svg"] = generate_card_svg(
-                    theme,
-                    [("programming", "Remaining Programming Languages", hex_fb, rest_items, total_b, items, "no")],
-                    icon_paths,
-                    "more",
-                    header_title=None,
-                    right_badge=None,
-                    top_accent_bar=False,
+            for (lang, num_bytes, col, slug), (_, tile_w, suffix) in zip(top_items, _chunk_row_slots(top_items)):
+                files[f"lang-{make_lang_key(lang)}{suffix}-{theme}.svg"] = generate_language_tile_svg(
+                    theme, lang, num_bytes, total_b, col or hex_fb, icon_paths.get(slug) if slug else None, tile_w,
                 )
+            if rest_items:
+                for (lang, num_bytes, col, slug), (_, tile_w, suffix) in zip(rest_items, _chunk_row_slots(rest_items)):
+                    files[f"lang-{make_lang_key(lang)}{suffix}-{theme}.svg"] = generate_language_tile_svg(
+                        theme, lang, num_bytes, total_b, col or hex_fb, icon_paths.get(slug) if slug else None, tile_w,
+                    )
                 files[f"toggle-dots-{theme}.svg"] = generate_toggle_dots_svg(theme)
 
-        if other_secs:
-            sec_specs = [
-                (k, t_name, fb, items, sum(b for _, b, _, _ in items), items, "yes")
-                for k, t_name, fb, items in other_secs
-            ]
-            files[f"languages-secondary-{theme}.svg"] = generate_card_svg(
-                theme,
-                sec_specs,
-                icon_paths,
-                "sec",
-                header_title=None,
-                right_badge=None,
-                top_accent_bar=False,
+        for cat_key, cat_title, fallback_hex, items in other_secs:
+            cat_total = sum(b for _, b, _, _ in items)
+            bar_items = [(n, b, adapt_color_for_theme(col or fallback_hex, theme)) for n, b, col, _ in items]
+            files[f"sec-{cat_key}-header-{theme}.svg"] = generate_section_header_svg(
+                theme, f"sec-{cat_key}", cat_title, f"{len(items)} total", bar_items, cat_total,
             )
+            for (lang, num_bytes, col, slug), (_, tile_w, suffix) in zip(items, _chunk_row_slots(items)):
+                files[f"lang-{make_lang_key(lang)}{suffix}-{theme}.svg"] = generate_language_tile_svg(
+                    theme, lang, num_bytes, cat_total, col or fallback_hex, icon_paths.get(slug) if slug else None, tile_w,
+                )
 
-        for fname in sorted(files):
-            xml_str = files[fname]
-            ET.fromstring(xml_str)
-            (assets_dir / fname).write_text(xml_str, encoding="utf-8")
-            digest.update(xml_str.encode("utf-8"))
+    managed_prefixes = ("languages-", "prog-header-", "sec-", "more-header-", "lang-", "toggle-dots-")
+    for old_file in assets_dir.glob("*.svg"):
+        if old_file.name.startswith(managed_prefixes) and old_file.name not in files:
+            old_file.unlink()
 
-    return digest.hexdigest()[:8], has_more_prog, has_secondary
+    for fname in sorted(files):
+        xml_str = files[fname]
+        ET.fromstring(xml_str)
+        (assets_dir / fname).write_text(xml_str, encoding="utf-8")
+        digest.update(xml_str.encode("utf-8"))
+
+    return digest.hexdigest()[:8]
 
 
 def main() -> int:
@@ -728,10 +869,10 @@ def main() -> int:
     all_slugs = [slug for _, _, _, items in sections_data for _, _, _, slug in items if slug]
     icon_paths = fetch_icon_paths(all_slugs)
 
-    svg_version, has_more_prog, has_secondary = write_all_language_svgs(
+    svg_version = write_all_language_svgs(
         assets_dir, sections_data, icon_paths, total_repos, len(lang_bytes),
     )
-    update_readme(readme_path, render_readme_section(owner, repo_name, svg_version, has_more_prog, has_secondary))
+    update_readme(readme_path, render_readme_section(owner, repo_name, svg_version, sections_data))
     print(f"Generated language SVGs (v={svg_version}) and updated {readme_path} ({total_repos} repos, {len(lang_bytes)} langs).")
     return 0
 

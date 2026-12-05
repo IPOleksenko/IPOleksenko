@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="128" viewBox="0 0 804 128" fill="none">
+<defs>
+  <linearGradient id="prog-accent-light" x1="0" y1="0" x2="804" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#0d9488"/>
+    <stop offset="100%" stop-color="#0284c7"/>
+  </linearGradient>
+  <linearGradient id="prog-beam-light" x1="0" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="prog-clip-light"><rect x="1" y="1" width="802" height="126" rx="12"/></clipPath>
+</defs>
+<style>
+  .hdr-title { font-size: 18px; }
+  .hdr-pill { font-size: 12px; }
+  .sub-lbl { font-size: 11.5px; }
+  .sub-cnt { font-size: 11.5px; }
+  @media (max-width: 480px) {
+    .hdr-title { font-size: 27px; }
+    .hdr-pill { font-size: 19px; }
+    .sub-lbl { font-size: 21px; letter-spacing: 0.3px; }
+    .sub-cnt { font-size: 20px; }
+    .hdr-bar { height: 15px; }
+  }
+</style>
+<g clip-path="url(#prog-clip-light)">
+  <rect x="1" y="1" width="802" height="126" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="804" height="3" fill="url(#prog-accent-light)"/>
+  <rect x="-150" y="0" width="150" height="3" fill="url(#prog-beam-light)"><animateTransform attributeName="transform" type="translate" from="0 0" to="954 0" dur="6.2s" repeatCount="indefinite"/></rect>
+</g>
+<rect x="1" y="1" width="802" height="126" rx="12" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="29" cy="34" r="3.5" fill="#0d9488"><animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/></circle>
+<text class="hdr-title" x="41" y="40" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="700">Technologies &amp; Languages</text>
+<rect x="506" y="17" width="274" height="32" rx="16" fill="#e6fffa" stroke="#99f6e4" stroke-width="1"/>
+<text class="hdr-pill" x="643" y="38" text-anchor="middle" fill="#0f766e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">44 repos  •  40 techs</text>
+<line x1="24" y1="58" x2="780" y2="58" stroke="#d0d7de" stroke-width="1"/>
+<text class="sub-lbl" x="24" y="84" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" letter-spacing="0.8">LANGUAGES &amp; TOOLING</text>
+<text class="sub-cnt" x="780" y="84" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">Top 12 of 35</text>
+<defs><clipPath id="prog-bar-light"><rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4"/></clipPath></defs>
+<rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4" fill="#eaeef2"/>
+<g clip-path="url(#prog-bar-light)">
+<rect class="hdr-bar" x="24.00" y="98" width="437.45" height="9" fill="#555555"/>
+<rect class="hdr-bar" x="460.95" y="98" width="161.52" height="9" fill="#f34b7d"/>
+<rect class="hdr-bar" x="621.97" y="98" width="107.64" height="9" fill="#3572a5"/>
+<rect class="hdr-bar" x="729.11" y="98" width="27.20" height="9" fill="#6e4c13"/>
+<rect class="hdr-bar" x="755.81" y="98" width="5.71" height="9" fill="#427819"/>
+<rect class="hdr-bar" x="761.02" y="98" width="3.19" height="9" fill="#b07219"/>
+<rect class="hdr-bar" x="763.70" y="98" width="2.61" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="765.81" y="98" width="2.45" height="9" fill="#ada140"/>
+<rect class="hdr-bar" x="767.76" y="98" width="2.32" height="9" fill="#62a13a"/>
+<rect class="hdr-bar" x="769.58" y="98" width="2.22" height="9" fill="#da3434"/>
+<rect class="hdr-bar" x="771.30" y="98" width="2.20" height="9" fill="#7355dd"/>
+<rect class="hdr-bar" x="773.01" y="98" width="1.83" height="9" fill="#3178c6"/>
+<rect class="hdr-bar" x="774.33" y="98" width="1.78" height="9" fill="#0298c3"/>
+<rect class="hdr-bar" x="775.61" y="98" width="1.78" height="9" fill="#ff7f7f"/>
+<rect class="hdr-bar" x="776.89" y="98" width="1.18" height="9" fill="#222c37"/>
+<rect class="hdr-bar" x="777.57" y="98" width="1.11" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="778.18" y="98" width="0.80" height="9" fill="#6e9c05"/>
+<rect class="hdr-bar" x="778.48" y="98" width="0.79" height="9" fill="#a4926d"/>
+<rect class="hdr-bar" x="778.76" y="98" width="0.79" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="779.05" y="98" width="0.73" height="9" fill="#c065db"/>
+<rect class="hdr-bar" x="779.28" y="98" width="0.71" height="9" fill="#012456"/>
+<rect class="hdr-bar" x="779.48" y="98" width="0.65" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="779.63" y="98" width="0.64" height="9" fill="#7a9445"/>
+<rect class="hdr-bar" x="779.77" y="98" width="0.59" height="9" fill="#859c85"/>
+<rect class="hdr-bar" x="779.86" y="98" width="0.57" height="9" fill="#007eff"/>
+<rect class="hdr-bar" x="779.93" y="98" width="0.53" height="9" fill="#0000fb"/>
+<rect class="hdr-bar" x="779.95" y="98" width="0.52" height="9" fill="#7e858d"/>
+<rect class="hdr-bar" x="779.97" y="98" width="0.51" height="9" fill="#dea584"/>
+<rect class="hdr-bar" x="779.98" y="98" width="0.51" height="9" fill="#00004c"/>
+<rect class="hdr-bar" x="779.99" y="98" width="0.50" height="9" fill="#8aad21"/>
+<rect class="hdr-bar" x="780.00" y="98" width="0.50" height="9" fill="#2563eb"/>
+<rect class="hdr-bar" x="780.00" y="98" width="0.50" height="9" fill="#384d54"/>
+<rect class="hdr-bar" x="780.00" y="98" width="0.50" height="9" fill="#7055b5"/>
+<rect class="hdr-bar" x="780.00" y="98" width="0.50" height="9" fill="#701516"/>
+<rect class="hdr-bar" x="780.00" y="98" width="0.50" height="9" fill="#64b970"/>
+</g>
+<g clip-path="url(#prog-bar-light)"><rect x="-126" y="98" width="150" height="16" fill="url(#prog-beam-light)"><animateTransform attributeName="transform" type="translate" from="0 0" to="916 0" dur="5.2s" repeatCount="indefinite"/></rect></g>
+</svg>

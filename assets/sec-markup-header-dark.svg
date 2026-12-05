@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="68" viewBox="0 0 804 68" fill="none">
+<defs>
+  <linearGradient id="sec-markup-accent-dark" x1="0" y1="0" x2="804" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#00d2c6"/>
+    <stop offset="100%" stop-color="#38bdf8"/>
+  </linearGradient>
+  <linearGradient id="sec-markup-beam-dark" x1="0" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="sec-markup-clip-dark"><rect x="1" y="1" width="802" height="66" rx="12"/></clipPath>
+</defs>
+<style>
+  .hdr-title { font-size: 18px; }
+  .hdr-pill { font-size: 12px; }
+  .sub-lbl { font-size: 11.5px; }
+  .sub-cnt { font-size: 11.5px; }
+  @media (max-width: 480px) {
+    .hdr-title { font-size: 27px; }
+    .hdr-pill { font-size: 19px; }
+    .sub-lbl { font-size: 21px; letter-spacing: 0.3px; }
+    .sub-cnt { font-size: 20px; }
+    .hdr-bar { height: 15px; }
+  }
+</style>
+<g clip-path="url(#sec-markup-clip-dark)">
+  <rect x="1" y="1" width="802" height="66" rx="12" fill="#0d1117"/>
+</g>
+<rect x="1" y="1" width="802" height="66" rx="12" stroke="#30363d" stroke-width="1.2"/>
+<text class="sub-lbl" x="24" y="26" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" letter-spacing="0.8">MARKUP &amp; STYLING</text>
+<text class="sub-cnt" x="780" y="26" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">5 total</text>
+<defs><clipPath id="sec-markup-bar-dark"><rect class="hdr-bar" x="24" y="40" width="756" height="9" rx="4"/></clipPath></defs>
+<rect class="hdr-bar" x="24" y="40" width="756" height="9" rx="4" fill="#21262d"/>
+<g clip-path="url(#sec-markup-bar-dark)">
+<rect class="hdr-bar" x="24.00" y="40" width="393.66" height="9" fill="#fcb32c"/>
+<rect class="hdr-bar" x="417.16" y="40" width="190.59" height="9" fill="#ecdebe"/>
+<rect class="hdr-bar" x="607.25" y="40" width="132.66" height="9" fill="#e34c26"/>
+<rect class="hdr-bar" x="739.41" y="40" width="26.59" height="9" fill="#ff5a03"/>
+<rect class="hdr-bar" x="765.50" y="40" width="15.00" height="9" fill="#9379ba"/>
+</g>
+<g clip-path="url(#sec-markup-bar-dark)"><rect x="-126" y="40" width="150" height="16" fill="url(#sec-markup-beam-dark)"><animateTransform attributeName="transform" type="translate" from="0 0" to="916 0" dur="5.2s" repeatCount="indefinite"/></rect></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="54" viewBox="0 0 402 54" fill="none">
+  <style>
+    .t-name { font-size: 14px; }
+    .t-pct { font-size: 12px; }
+    @media (max-width: 360px) {
+      .t-name { font-size: 17px; }
+      .t-pct { font-size: 14.5px; }
+    }
+  </style>
+  <rect x="3" y="1" width="396" height="46" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <g transform="translate(15, 14) scale(0.6667)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#e34c26"/></g>
+  <text class="t-name" x="38" y="27" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">HTML</text>
+  <text class="t-pct" x="387" y="27" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">17.5%</text>
+  <rect x="14" y="39" width="370" height="2.5" rx="1.25" fill="#eaeef2"/>
+  <rect x="14" y="39" width="64.7" height="2.5" rx="1.25" fill="#e34c26"/>
+</svg>
