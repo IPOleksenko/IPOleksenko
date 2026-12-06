@@ -34,9 +34,9 @@
 <rect class="hdr-bar" x="24" y="40" width="756" height="9" rx="4" fill="#21262d"/>
 <g clip-path="url(#sec-markup-bar-dark)">
 <rect class="hdr-bar" x="24.00" y="40" width="393.66" height="9" fill="#fcb32c"/>
-<rect class="hdr-bar" x="417.16" y="40" width="190.59" height="9" fill="#ecdebe"/>
-<rect class="hdr-bar" x="607.25" y="40" width="132.66" height="9" fill="#e34c26"/>
-<rect class="hdr-bar" x="739.41" y="40" width="26.59" height="9" fill="#ff5a03"/>
+<rect class="hdr-bar" x="417.16" y="40" width="190.58" height="9" fill="#ecdebe"/>
+<rect class="hdr-bar" x="607.25" y="40" width="132.67" height="9" fill="#e34c26"/>
+<rect class="hdr-bar" x="739.42" y="40" width="26.59" height="9" fill="#ff5a03"/>
 <rect class="hdr-bar" x="765.50" y="40" width="15.00" height="9" fill="#9379ba"/>
 </g>
 <g clip-path="url(#sec-markup-bar-dark)"><rect x="-126" y="40" width="150" height="16" fill="url(#sec-markup-beam-dark)"><animateTransform attributeName="transform" type="translate" from="0 0" to="916 0" dur="5.2s" repeatCount="indefinite"/></rect></g>

@@ -10,9 +10,9 @@
     }
   </style>
   <rect x="3" y="1" width="798" height="62" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <circle class="t-dot" cx="22" cy="26" r="5.5" fill="#64b970"/>
-  <text class="t-name" x="36" y="32" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">sed</text>
+  <circle class="t-dot" cx="22" cy="26" r="5.5" fill="#2563eb"/>
+  <text class="t-name" x="36" y="32" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">C3</text>
   <text class="t-pct" x="789" y="32" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">&lt;0.1%</text>
   <rect x="14" y="55" width="772" height="2.5" rx="1.25" fill="#21262d"/>
-  <rect x="14" y="55" width="5.0" height="2.5" rx="1.25" fill="#64b970"/>
+  <rect x="14" y="55" width="5.0" height="2.5" rx="1.25" fill="#2563eb"/>
 </svg>
