@@ -10,7 +10,7 @@
   <rect x="3" y="1" width="396" height="46" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <g transform="translate(15, 14) scale(0.6667)"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z" fill="#898d92"/></g>
   <text class="t-name" x="38" y="27" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">C</text>
-  <text class="t-pct" x="387" y="27" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">57.4%</text>
+  <text class="t-pct" x="387" y="27" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">57.3%</text>
   <rect x="14" y="39" width="370" height="2.5" rx="1.25" fill="#21262d"/>
-  <rect x="14" y="39" width="212.3" height="2.5" rx="1.25" fill="#898d92"/>
+  <rect x="14" y="39" width="212.2" height="2.5" rx="1.25" fill="#898d92"/>
 </svg>
