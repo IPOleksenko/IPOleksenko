@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="70" viewBox="0 0 804 70" fill="none">
+  <style>
+    .t-name { font-size: 14.5px; }
+    .t-pct { font-size: 12px; }
+    @media (max-width: 480px) {
+      .t-name { font-size: 27px; }
+      .t-pct { font-size: 23px; }
+      .t-dot { r: 9px; }
+      .t-icon { transform: translate(15px, 12px) scale(1.15); }
+    }
+  </style>
+  <rect x="3" y="1" width="798" height="62" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <circle class="t-dot" cx="22" cy="26" r="5.5" fill="#2563eb"/>
+  <text class="t-name" x="36" y="32" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">C3</text>
+  <text class="t-pct" x="789" y="32" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">&lt;0.1%</text>
+  <rect x="14" y="55" width="772" height="2.5" rx="1.25" fill="#eaeef2"/>
+  <rect x="14" y="55" width="5.0" height="2.5" rx="1.25" fill="#2563eb"/>
+</svg>

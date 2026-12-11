@@ -12,5 +12,5 @@
   <text class="t-name" x="33" y="27" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">Assembly</text>
   <text class="t-pct" x="387" y="27" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">3.5%</text>
   <rect x="14" y="39" width="370" height="2.5" rx="1.25" fill="#21262d"/>
-  <rect x="14" y="39" width="13.0" height="2.5" rx="1.25" fill="#98886c"/>
+  <rect x="14" y="39" width="12.9" height="2.5" rx="1.25" fill="#98886c"/>
 </svg>

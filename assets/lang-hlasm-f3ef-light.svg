@@ -8,9 +8,9 @@
     }
   </style>
   <rect x="3" y="1" width="396" height="46" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-  <circle cx="21" cy="22" r="5" fill="#2563eb"/>
-  <text class="t-name" x="33" y="27" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">C3</text>
+  <circle cx="21" cy="22" r="5" fill="#2ba84a"/>
+  <text class="t-name" x="33" y="27" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="600">HLASM</text>
   <text class="t-pct" x="387" y="27" text-anchor="end" fill="#656d76" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">&lt;0.1%</text>
   <rect x="14" y="39" width="370" height="2.5" rx="1.25" fill="#eaeef2"/>
-  <rect x="14" y="39" width="5.0" height="2.5" rx="1.25" fill="#2563eb"/>
+  <rect x="14" y="39" width="5.0" height="2.5" rx="1.25" fill="#2ba84a"/>
 </svg>
