@@ -40,14 +40,14 @@
 <defs><clipPath id="prog-bar-dark"><rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4"/></clipPath></defs>
 <rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4" fill="#21262d"/>
 <g clip-path="url(#prog-bar-dark)">
-<rect class="hdr-bar" x="24.00" y="98" width="435.99" height="9" fill="#898d92"/>
-<rect class="hdr-bar" x="459.49" y="98" width="159.24" height="9" fill="#f34b7d"/>
-<rect class="hdr-bar" x="618.23" y="98" width="106.30" height="9" fill="#3572a5"/>
-<rect class="hdr-bar" x="724.03" y="98" width="26.78" height="9" fill="#98886c"/>
-<rect class="hdr-bar" x="750.31" y="98" width="6.27" height="9" fill="#a97bff"/>
+<rect class="hdr-bar" x="24.00" y="98" width="436.06" height="9" fill="#898d92"/>
+<rect class="hdr-bar" x="459.56" y="98" width="159.20" height="9" fill="#f34b7d"/>
+<rect class="hdr-bar" x="618.27" y="98" width="106.28" height="9" fill="#3572a5"/>
+<rect class="hdr-bar" x="724.04" y="98" width="26.77" height="9" fill="#98886c"/>
+<rect class="hdr-bar" x="750.32" y="98" width="6.27" height="9" fill="#a97bff"/>
 <rect class="hdr-bar" x="756.08" y="98" width="5.66" height="9" fill="#427819"/>
 <rect class="hdr-bar" x="761.24" y="98" width="3.15" height="9" fill="#b07219"/>
-<rect class="hdr-bar" x="763.88" y="98" width="2.57" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="763.89" y="98" width="2.57" height="9" fill="#00c4b4"/>
 <rect class="hdr-bar" x="765.96" y="98" width="2.42" height="9" fill="#f1e05a"/>
 <rect class="hdr-bar" x="767.88" y="98" width="2.29" height="9" fill="#89e051"/>
 <rect class="hdr-bar" x="769.67" y="98" width="2.20" height="9" fill="#d67a7f"/>
