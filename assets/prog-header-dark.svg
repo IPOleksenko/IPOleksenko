@@ -33,7 +33,7 @@
 <circle cx="29" cy="34" r="3.5" fill="#00d2c6"><animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/></circle>
 <text class="hdr-title" x="41" y="40" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="700">Technologies &amp; Languages</text>
 <rect x="506" y="17" width="274" height="32" rx="16" fill="#132a2e" stroke="#1b4d52" stroke-width="1"/>
-<text class="hdr-pill" x="643" y="38" text-anchor="middle" fill="#5eead4" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">46 repos  •  42 techs</text>
+<text class="hdr-pill" x="643" y="38" text-anchor="middle" fill="#5eead4" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">47 repos  •  42 techs</text>
 <line x1="24" y1="58" x2="780" y2="58" stroke="#30363d" stroke-width="1"/>
 <text class="sub-lbl" x="24" y="84" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" letter-spacing="0.8">LANGUAGES &amp; TOOLING</text>
 <text class="sub-cnt" x="780" y="84" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">Top 12 of 37</text>
