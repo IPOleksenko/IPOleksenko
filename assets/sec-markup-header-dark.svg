@@ -33,10 +33,10 @@
 <defs><clipPath id="sec-markup-bar-dark"><rect class="hdr-bar" x="24" y="40" width="756" height="9" rx="4"/></clipPath></defs>
 <rect class="hdr-bar" x="24" y="40" width="756" height="9" rx="4" fill="#21262d"/>
 <g clip-path="url(#sec-markup-bar-dark)">
-<rect class="hdr-bar" x="24.00" y="40" width="398.52" height="9" fill="#fcb32c"/>
-<rect class="hdr-bar" x="422.02" y="40" width="186.70" height="9" fill="#ecdebe"/>
-<rect class="hdr-bar" x="608.22" y="40" width="129.96" height="9" fill="#e34c26"/>
-<rect class="hdr-bar" x="737.68" y="40" width="28.62" height="9" fill="#ff5a03"/>
+<rect class="hdr-bar" x="24.00" y="40" width="398.65" height="9" fill="#fcb32c"/>
+<rect class="hdr-bar" x="422.15" y="40" width="186.63" height="9" fill="#ecdebe"/>
+<rect class="hdr-bar" x="608.28" y="40" width="129.92" height="9" fill="#e34c26"/>
+<rect class="hdr-bar" x="737.70" y="40" width="28.61" height="9" fill="#ff5a03"/>
 <rect class="hdr-bar" x="765.80" y="40" width="14.70" height="9" fill="#9379ba"/>
 </g>
 <g clip-path="url(#sec-markup-bar-dark)"><rect x="-126" y="40" width="150" height="16" fill="url(#sec-markup-beam-dark)"><animateTransform attributeName="transform" type="translate" from="0 0" to="916 0" dur="5.2s" repeatCount="indefinite"/></rect></g>
