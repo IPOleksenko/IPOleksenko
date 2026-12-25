@@ -40,25 +40,25 @@
 <defs><clipPath id="prog-bar-light"><rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4"/></clipPath></defs>
 <rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4" fill="#eaeef2"/>
 <g clip-path="url(#prog-bar-light)">
-<rect class="hdr-bar" x="24.00" y="98" width="442.00" height="9" fill="#555555"/>
-<rect class="hdr-bar" x="465.50" y="98" width="143.08" height="9" fill="#f34b7d"/>
-<rect class="hdr-bar" x="608.08" y="98" width="95.89" height="9" fill="#3572a5"/>
-<rect class="hdr-bar" x="703.47" y="98" width="26.78" height="9" fill="#b07219"/>
-<rect class="hdr-bar" x="729.75" y="98" width="25.87" height="9" fill="#6e4c13"/>
-<rect class="hdr-bar" x="755.13" y="98" width="5.67" height="9" fill="#a97bff"/>
-<rect class="hdr-bar" x="760.30" y="98" width="5.25" height="9" fill="#427819"/>
-<rect class="hdr-bar" x="765.05" y="98" width="2.41" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="766.96" y="98" width="2.23" height="9" fill="#ada140"/>
-<rect class="hdr-bar" x="768.69" y="98" width="2.11" height="9" fill="#62a13a"/>
-<rect class="hdr-bar" x="770.30" y="98" width="2.10" height="9" fill="#da3434"/>
-<rect class="hdr-bar" x="771.90" y="98" width="2.00" height="9" fill="#7355dd"/>
-<rect class="hdr-bar" x="773.41" y="98" width="1.82" height="9" fill="#3178c6"/>
-<rect class="hdr-bar" x="774.72" y="98" width="1.63" height="9" fill="#0298c3"/>
-<rect class="hdr-bar" x="775.86" y="98" width="1.63" height="9" fill="#ff7f7f"/>
-<rect class="hdr-bar" x="776.99" y="98" width="1.10" height="9" fill="#222c37"/>
-<rect class="hdr-bar" x="777.59" y="98" width="1.04" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="778.13" y="98" width="0.92" height="9" fill="#012456"/>
-<rect class="hdr-bar" x="778.54" y="98" width="0.76" height="9" fill="#6e9c05"/>
+<rect class="hdr-bar" x="24.00" y="98" width="440.75" height="9" fill="#555555"/>
+<rect class="hdr-bar" x="464.25" y="98" width="142.68" height="9" fill="#f34b7d"/>
+<rect class="hdr-bar" x="606.43" y="98" width="95.63" height="9" fill="#3572a5"/>
+<rect class="hdr-bar" x="701.56" y="98" width="28.73" height="9" fill="#b07219"/>
+<rect class="hdr-bar" x="729.80" y="98" width="25.80" height="9" fill="#6e4c13"/>
+<rect class="hdr-bar" x="755.10" y="98" width="5.66" height="9" fill="#a97bff"/>
+<rect class="hdr-bar" x="760.26" y="98" width="5.24" height="9" fill="#427819"/>
+<rect class="hdr-bar" x="764.99" y="98" width="2.41" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="766.90" y="98" width="2.22" height="9" fill="#ada140"/>
+<rect class="hdr-bar" x="768.62" y="98" width="2.10" height="9" fill="#62a13a"/>
+<rect class="hdr-bar" x="770.23" y="98" width="2.10" height="9" fill="#da3434"/>
+<rect class="hdr-bar" x="771.83" y="98" width="2.00" height="9" fill="#7355dd"/>
+<rect class="hdr-bar" x="773.32" y="98" width="1.81" height="9" fill="#3178c6"/>
+<rect class="hdr-bar" x="774.64" y="98" width="1.63" height="9" fill="#0298c3"/>
+<rect class="hdr-bar" x="775.77" y="98" width="1.63" height="9" fill="#ff7f7f"/>
+<rect class="hdr-bar" x="776.90" y="98" width="1.10" height="9" fill="#222c37"/>
+<rect class="hdr-bar" x="777.50" y="98" width="1.04" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="778.03" y="98" width="1.01" height="9" fill="#012456"/>
+<rect class="hdr-bar" x="778.55" y="98" width="0.76" height="9" fill="#6e9c05"/>
 <rect class="hdr-bar" x="778.80" y="98" width="0.76" height="9" fill="#a4926d"/>
 <rect class="hdr-bar" x="779.06" y="98" width="0.75" height="9" fill="#00c4b4"/>
 <rect class="hdr-bar" x="779.31" y="98" width="0.70" height="9" fill="#c065db"/>
@@ -66,7 +66,7 @@
 <rect class="hdr-bar" x="779.64" y="98" width="0.62" height="9" fill="#7a9445"/>
 <rect class="hdr-bar" x="779.76" y="98" width="0.58" height="9" fill="#859c85"/>
 <rect class="hdr-bar" x="779.84" y="98" width="0.56" height="9" fill="#007eff"/>
-<rect class="hdr-bar" x="779.90" y="98" width="0.54" height="9" fill="#2ba84a"/>
+<rect class="hdr-bar" x="779.90" y="98" width="0.53" height="9" fill="#2ba84a"/>
 <rect class="hdr-bar" x="779.93" y="98" width="0.52" height="9" fill="#0000fb"/>
 <rect class="hdr-bar" x="779.96" y="98" width="0.51" height="9" fill="#7e858d"/>
 <rect class="hdr-bar" x="779.97" y="98" width="0.51" height="9" fill="#dea584"/>
