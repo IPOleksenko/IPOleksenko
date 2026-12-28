@@ -33,37 +33,36 @@
 <circle cx="29" cy="34" r="3.5" fill="#00d2c6"><animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/></circle>
 <text class="hdr-title" x="41" y="40" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-weight="700">Technologies &amp; Languages</text>
 <rect x="506" y="17" width="274" height="32" rx="16" fill="#132a2e" stroke="#1b4d52" stroke-width="1"/>
-<text class="hdr-pill" x="643" y="38" text-anchor="middle" fill="#5eead4" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">40 repos  •  40 techs</text>
+<text class="hdr-pill" x="643" y="38" text-anchor="middle" fill="#5eead4" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">35 repos  •  39 techs</text>
 <line x1="24" y1="58" x2="780" y2="58" stroke="#30363d" stroke-width="1"/>
 <text class="sub-lbl" x="24" y="84" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" letter-spacing="0.8">LANGUAGES &amp; TOOLING</text>
-<text class="sub-cnt" x="780" y="84" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">Top 12 of 35</text>
+<text class="sub-cnt" x="780" y="84" text-anchor="end" fill="#8b949e" font-family="'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="600">Top 12 of 34</text>
 <defs><clipPath id="prog-bar-dark"><rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4"/></clipPath></defs>
 <rect class="hdr-bar" x="24" y="98" width="756" height="9" rx="4" fill="#21262d"/>
 <g clip-path="url(#prog-bar-dark)">
-<rect class="hdr-bar" x="24.00" y="98" width="439.55" height="9" fill="#898d92"/>
-<rect class="hdr-bar" x="463.05" y="98" width="141.74" height="9" fill="#f34b7d"/>
-<rect class="hdr-bar" x="604.29" y="98" width="95.04" height="9" fill="#3572a5"/>
-<rect class="hdr-bar" x="698.83" y="98" width="33.73" height="9" fill="#b07219"/>
-<rect class="hdr-bar" x="732.06" y="98" width="25.73" height="9" fill="#98886c"/>
-<rect class="hdr-bar" x="757.29" y="98" width="5.64" height="9" fill="#a97bff"/>
-<rect class="hdr-bar" x="762.44" y="98" width="5.23" height="9" fill="#427819"/>
-<rect class="hdr-bar" x="767.16" y="98" width="2.40" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="769.07" y="98" width="2.22" height="9" fill="#f1e05a"/>
-<rect class="hdr-bar" x="770.78" y="98" width="2.10" height="9" fill="#89e051"/>
-<rect class="hdr-bar" x="772.38" y="98" width="2.04" height="9" fill="#d67a7f"/>
-<rect class="hdr-bar" x="773.92" y="98" width="1.81" height="9" fill="#3178c6"/>
-<rect class="hdr-bar" x="775.23" y="98" width="1.63" height="9" fill="#0298c3"/>
-<rect class="hdr-bar" x="776.36" y="98" width="1.62" height="9" fill="#ff7f7f"/>
+<rect class="hdr-bar" x="24.00" y="98" width="441.10" height="9" fill="#898d92"/>
+<rect class="hdr-bar" x="464.60" y="98" width="141.53" height="9" fill="#f34b7d"/>
+<rect class="hdr-bar" x="605.63" y="98" width="95.10" height="9" fill="#3572a5"/>
+<rect class="hdr-bar" x="700.23" y="98" width="33.54" height="9" fill="#b07219"/>
+<rect class="hdr-bar" x="733.28" y="98" width="25.82" height="9" fill="#98886c"/>
+<rect class="hdr-bar" x="758.60" y="98" width="5.66" height="9" fill="#a97bff"/>
+<rect class="hdr-bar" x="763.76" y="98" width="5.24" height="9" fill="#427819"/>
+<rect class="hdr-bar" x="768.50" y="98" width="2.41" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="770.41" y="98" width="2.11" height="9" fill="#89e051"/>
+<rect class="hdr-bar" x="772.02" y="98" width="2.05" height="9" fill="#d67a7f"/>
+<rect class="hdr-bar" x="773.56" y="98" width="1.98" height="9" fill="#f1e05a"/>
+<rect class="hdr-bar" x="775.05" y="98" width="1.81" height="9" fill="#3178c6"/>
+<rect class="hdr-bar" x="776.36" y="98" width="1.63" height="9" fill="#0298c3"/>
 <rect class="hdr-bar" x="777.49" y="98" width="1.11" height="9" fill="#587193"/>
-<rect class="hdr-bar" x="778.10" y="98" width="1.03" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="778.63" y="98" width="0.76" height="9" fill="#99da07"/>
-<rect class="hdr-bar" x="778.89" y="98" width="0.76" height="9" fill="#e4cc98"/>
-<rect class="hdr-bar" x="779.14" y="98" width="0.75" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="779.40" y="98" width="0.70" height="9" fill="#c065db"/>
-<rect class="hdr-bar" x="779.59" y="98" width="0.63" height="9" fill="#00c4b4"/>
-<rect class="hdr-bar" x="779.72" y="98" width="0.58" height="9" fill="#b9d9b9"/>
-<rect class="hdr-bar" x="779.80" y="98" width="0.56" height="9" fill="#007eff"/>
-<rect class="hdr-bar" x="779.86" y="98" width="0.55" height="9" fill="#7355dd"/>
+<rect class="hdr-bar" x="778.10" y="98" width="1.04" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="778.64" y="98" width="0.76" height="9" fill="#99da07"/>
+<rect class="hdr-bar" x="778.90" y="98" width="0.76" height="9" fill="#e4cc98"/>
+<rect class="hdr-bar" x="779.15" y="98" width="0.75" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="779.41" y="98" width="0.70" height="9" fill="#c065db"/>
+<rect class="hdr-bar" x="779.60" y="98" width="0.63" height="9" fill="#00c4b4"/>
+<rect class="hdr-bar" x="779.73" y="98" width="0.58" height="9" fill="#b9d9b9"/>
+<rect class="hdr-bar" x="779.81" y="98" width="0.56" height="9" fill="#007eff"/>
+<rect class="hdr-bar" x="779.87" y="98" width="0.54" height="9" fill="#7355dd"/>
 <rect class="hdr-bar" x="779.90" y="98" width="0.53" height="9" fill="#2ba84a"/>
 <rect class="hdr-bar" x="779.94" y="98" width="0.52" height="9" fill="#585cf3"/>
 <rect class="hdr-bar" x="779.96" y="98" width="0.51" height="9" fill="#dea584"/>
